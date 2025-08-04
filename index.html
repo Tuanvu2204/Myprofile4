@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Nguyễn Huỳnh Tuấn Vũ</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e6f0fa, #f5e6fa);
+            color: #2d3748;
+            overflow-x: hidden;
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        .section {
+            padding: 4rem 2rem;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        .cv-section {
+            opacity: 1;
+            transform: none;
+        }
+        .avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+        }
+        .skill {
+            background: linear-gradient(135deg, #a3bffa, #c4b5fd);
+            color: #FFFFFF;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            opacity: 0;
+        }
+        .skill:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.8);
+        }
+        .project-card {
+            background: linear-gradient(135deg, #FFFFFF, #f9fafb);
+            border-radius: 0.75rem;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            z-index: -1;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, #a3bffa, #c4b5fd);
+            padding: 2px;
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2), 0 0 15px rgba(99, 102, 241, 0.6);
+        }
+        .contact-link {
+            color: #6366f1;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+        }
+        .contact-link:hover {
+            color: #4f46e5;
+            transform: scale(1.05);
+        }
+        .zalo-qr {
+            width: 150px;
+            margin-top: 1rem;
+            opacity: 0;
+        }
+        .zalo-qr:hover {
+            transform: scale(1.1);
+        }
+        .typing-line {
+            display: none;
+            white-space: normal;
+            overflow: visible;
+            line-height: 1.8;
+            background: linear-gradient(90deg, #a3bffa, #c4b5fd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            max-width: 100%;
+            word-break: break-word;
+            font-weight: 600;
+            position: relative;
+        }
+        .typing-line.active {
+            display: block;
+        }
+        .typing-line::after {
+            content: '|';
+            position: absolute;
+            right: -10px;
+            color: #6366f1;
+            animation: blink 0.7s infinite;
+        }
+        .typing-line.finished::after {
+            display: none;
+        }
+        footer {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            opacity: 0;
+        }
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: transparent;
+            transition: transform 0.1s linear;
+        }
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .snow-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #6366f1, #a3bffa);
+            color: #FFFFFF;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .snow-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.8);
+        }
+        .snow-toggle i {
+            font-size: 1.2rem;
+        }
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease-in-out;
+        }
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .loader {
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid #9333ea;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 20px rgba(147, 51, 234, 0.8);
+        }
+        .cv-heading {
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        @media (max-width: 640px) {
+            .avatar { width: 120px; height: 120px; }
+            .section { padding: 3rem 1rem; }
+            .zalo-qr { width: 120px; }
+            .project-card { padding: 1.5rem; }
+            .snow-toggle { width: 36px; height: 36px; }
+            .snow-toggle i { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js" class="parallax"></div>
+    <canvas id="snow-canvas"></canvas>
+    <button id="snow-toggle" class="snow-toggle"><i class="fa-solid fa-snowflake"></i></button>
+    <section class="section cv-section bg-gradient-to-r from-indigo-100 to-purple-100 text-center">
+        <div class="max-w-2xl mx-auto py-12 px-4">
+            <h2 class="text-3xl font-semibold mb-6 text-indigo-900 cv-heading">Nhập CV Profile</h2>
+            <form id="cvForm" class="flex flex-col items-center gap-4">
+                <input type="text" id="cvInput" placeholder="Nhập 'CV Profile' để tiếp tục..." class="p-3 rounded-lg border border-indigo-300 focus:outline-none focus:ring-2 focus:ring-purple-500 w-full max-w-xs">
+                <button type="submit" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition duration-300">Xác nhận</button>
+            </form>
+        </div>
+    </section>
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loader"></div>
+    </div>
+    <div id="profileContent" style="display: none;">
+        <header class="section bg-gradient-to-r from-blue-100 via-indigo-100 to-purple-100 text-center py-16">
+            <img src="tuanvu.jpg" alt="Avatar" class="avatar mx-auto mb-4">
+            <h1 class="text-4xl font-bold text-2d3748">Nguyễn Huỳnh Tuấn Vũ</h1>
+            <p class="text-lg mt-2 text-2d3748">Sinh viên Kỹ sư Phần mềm - Đại học Nguyễn Tất Thành</p>
+        </header>
+        <section class="section bg-white/80 backdrop-blur-sm">
+            <div class="max-w-7xl mx-auto py-12 px-8">
+                <h2 class="text-3xl font-semibold text-center mb-8 text-4b5e8a">Giới thiệu</h2>
+                <div id="typing-container" class="text-lg leading-relaxed">
+                    <span class="typing-line" style="color: #2d3748;">Tôi là Nguyễn Huỳnh Tuấn Vũ, sinh viên năm 2 chuyên ngành Kỹ sư Phần mềm tại Đại học Nguyễn Tất Thành, đến từ Thủ Thừa, Long An. Với niềm đam mê mãnh liệt dành cho công nghệ, tôi không ngừng học hỏi và phát triển bản thân trong lĩnh vực lập trình.</span>
+                    <span class="typing-line" style="color: #2d3748;">Tôi đặc biệt yêu thích lập trình, phát triển phần mềm, và khám phá các công nghệ tiên tiến như trí tuệ nhân tạo, phát triển web full-stack, cũng như các công cụ hiện đại như cloud computing và DevOps. Điều này thúc đẩy tôi tham gia vào các dự án thực tế để áp dụng kiến thức thực tiễn.</span>
+                    <span class="typing-line" style="color: #2d3748;">Tôi đã tham gia nhiều dự án nhóm tại trường, bao gồm phát triển ứng dụng quản lý và hệ thống thương mại điện tử, đồng thời tự học thêm các công nghệ như React, Docker, và Node.js để nâng cao kỹ năng. Ngoài ra, tôi cũng đang tìm hiểu về machine learning để mở rộng kiến thức trong tương lai.</span>
+                    <span class="typing-line" style="color: #2d3748;">Trong thời gian rảnh, tôi thường tham gia các cuộc thi lập trình và cộng đồng công nghệ để thử thách bản thân, đồng thời chia sẻ kinh nghiệm qua blog cá nhân về hành trình học tập và phát triển kỹ năng của mình.</span>
+                </div>
+            </div>
+        </section>
+        <section class="section bg-white/80 backdrop-blur-sm">
+            <div class="max-w-4xl mx-auto py-8 px-4">
+                <h2 class="text-3xl font-semibold text-center mb-6 text-4b5e8a">Kỹ năng</h2>
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <span class="skill">Python</span>
+                    <span class="skill">Java</span>
+                    <span class="skill">C++</span>
+                    <span class="skill">HTML/CSS</span>
+                    <span class="skill">JavaScript</span>
+                    <span class="skill">React</span>
+                    <span class="skill">Node.js</span>
+                    <span class="skill">SQL</span>
+                    <span class="skill">Git</span>
+                    <span class="skill">Docker</span>
+                    <span class="skill">OOP</span>
+                    <span class="skill">Problem Solving</span>
+                    <span class="skill">Agile/Scrum</span>
+                </div>
+            </div>
+        </section>
+        <section class="section bg-white/80 backdrop-blur-sm">
+            <div class="max-w-4xl mx-auto py-8 px-4">
+                <h2 class="text-3xl font-semibold text-center mb-6 text-4b5e8a">Học vấn</h2>
+                <div class="text-lg">
+                    <p><strong>Đại học Nguyễn Tất Thành</strong></p>
+                    <p>Chuyên ngành: Kỹ sư Phần mềm - Công nghệ Thông tin</p>
+                    <p>Thời gian: 2023 - Hiện tại (Sinh viên năm 2)</p>
+                    <p>Quê quán: Thủ Thừa, Long An</p>
+                    <p><strong>Chứng chỉ bổ sung</strong></p>
+                    <p>- Chứng chỉ Lập trình Python (Coursera, 2024)</p>
+                    <p>- Khóa học Phát triển Web với JavaScript (Udemy, 2024)</p>
+                </div>
+            </div>
+        </section>
+        <section class="section bg-white/80 backdrop-blur-sm">
+            <div class="max-w-4xl mx-auto py-8 px-4">
+                <h2 class="text-3xl font-semibold text-center mb-6 text-4b5e8a">Dự án</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="project-card">
+                        <h3 class="text-xl font-semibold">Ứng dụng quản lý công việc</h3>
+                        <p class="mt-2">Một ứng dụng web giúp người dùng quản lý công việc hàng ngày, hỗ trợ thêm, xóa, và đánh dấu hoàn thành công việc với giao diện thân thiện.</p>
+                        <p class="text-sm mt-2">Công nghệ: HTML, CSS, JavaScript, LocalStorage</p>
+                    </div>
+                    <div class="project-card">
+                        <h3 class="text-xl font-semibold">Hệ thống quản lý sinh viên</h3>
+                        <p class="mt-2">Ứng dụng desktop xây dựng bằng Python và SQLite, cho phép quản lý thông tin sinh viên, điểm số, và xuất báo cáo học tập.</p>
+                        <p class="text-sm mt-2">Công nghệ: Python, SQLite, Tkinter</p>
+                    </div>
+                    <div class="project-card">
+                        <h3 class="text-xl font-semibold">Website thương mại điện tử</h3>
+                        <p class="mt-2">Một dự án nhóm xây dựng website bán hàng với giao diện responsive, tích hợp giỏ hàng và thanh toán giả lập.</p>
+                        <p class="text-sm mt-2">Công nghệ: React, Node.js, MongoDB</p>
+                    </div>
+                    <div class="project-card">
+                        <h3 class="text-xl font-semibold">Ứng dụng dự báo thời tiết</h3>
+                        <p class="mt-2">Ứng dụng web sử dụng API thời tiết để hiển thị thông tin thời tiết theo thời gian thực, với giao diện động và trực quan.</p>
+                        <p class="text-sm mt-2">Công nghệ: JavaScript, HTML, CSS, OpenWeather API</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section bg-white/80 backdrop-blur-sm">
+            <div class="max-w-4xl mx-auto py-8 px-4">
+                <h2 class="text-3xl font-semibold text-center mb-6 text-4b5e8a">Liên hệ</h2>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                    <a href="mailto:Nguyenhuynhtuanvu2307@gmail.com" class="contact-link">
+                        <i class="fas fa-envelope"></i> Email
+                    </a>
+                    <span>Hoặc</span>
+                    <a href="https://github.com/Tuanvu2204" class="contact-link">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <span>Hoặc</span>
+                    <div class="flex flex-col items-center">
+                        <p class="contact-link">Zalo</p>
+                        <img src="Zalo.jpg" alt="QR Zalo" class="zalo-qr">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer class="section text-white text-center py-4">
+            <p>&copy; 2025 Nguyễn Huỳnh Tuấn Vũ. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        // Initialize particles.js
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: '#6366f1' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: { enable: false },
+                move: { enable: true, speed: 1.5, direction: 'none', random: true, straight: false }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' } },
+                modes: { repulse: { distance: 150, duration: 0.4 } }
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Typing animation for introduction
+        const typingContainer = document.getElementById('typing-container');
+        const lines = typingContainer.querySelectorAll('.typing-line');
+        let currentLineIndex = 0;
+
+        function typeLine() {
+            if (currentLineIndex < lines.length) {
+                const currentLine = lines[currentLineIndex];
+                const text = currentLine.textContent.trim();
+                currentLine.textContent = '';
+                currentLine.classList.add('active');
+                let charIndex = 0;
+
+                function typeChar() {
+                    if (charIndex < text.length) {
+                        currentLine.textContent += text[charIndex];
+                        charIndex++;
+                        setTimeout(typeChar, 30);
+                    } else {
+                        currentLine.classList.add('finished');
+                        currentLineIndex++;
+                        setTimeout(typeLine, 500);
+                    }
+                }
+                typeChar();
+            }
+        }
+
+        // CV Form handling
+        const cvForm = document.getElementById('cvForm');
+        const cvInput = document.getElementById('cvInput');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const profileContent = document.getElementById('profileContent');
+
+        cvForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const inputValue = cvInput.value.trim().toLowerCase();
+            if (inputValue === 'cv profile') {
+                cvForm.parentElement.parentElement.style.display = 'none';
+                setTimeout(() => {
+                    loadingOverlay.classList.add('active');
+                    setTimeout(() => {
+                        loadingOverlay.classList.remove('active');
+                        profileContent.style.display = 'block';
+                        typeLine();
+                        animateElements();
+                    }, 2000);
+                }, 500);
+            } else {
+                alert('Vui lòng nhập chính xác "CV Profile" để tiếp tục!');
+                cvInput.value = '';
+            }
+        });
+
+        if (profileContent.style.display !== 'none') {
+            typeLine();
+            animateElements();
+        }
+
+        // GSAP Animations
+        function animateElements() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Animate sections (excluding CV section initially)
+            gsap.utils.toArray('.section').forEach(section => {
+                if (!section.classList.contains('cv-section')) {
+                    gsap.fromTo(section, 
+                        { opacity: 0, y: 50 },
+                        {
+                            opacity: 1,
+                            y: 0,
+                            duration: 1,
+                            ease: 'power3.out',
+                            scrollTrigger: {
+                                trigger: section,
+                                start: 'top 80%',
+                                toggleActions: 'play none none reverse'
+                            }
+                        }
+                    );
+                }
+            });
+
+            // Animate avatar
+            gsap.fromTo('.avatar', 
+                { opacity: 0, scale: 0.8, rotate: -10 },
+                {
+                    opacity: 1,
+                    scale: 1,
+                    rotate: 0,
+                    duration: 1.2,
+                    ease: 'elastic.out(1, 0.5)',
+                    scrollTrigger: {
+                        trigger: '.avatar',
+                        start: 'top 80%',
+                        toggleActions: 'play none none reverse'
+                    }
+                }
+            );
+
+            // Animate skills
+            gsap.utils.toArray('.skill').forEach((skill, index) => {
+                gsap.fromTo(skill,
+                    { opacity: 0, y: 20, scale: 0.9 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        scale: 1,
+                        duration: 0.8,
+                        ease: 'power2.out',
+                        delay: index * 0.1,
+                        scrollTrigger: {
+                            trigger: skill.parentElement,
+                            start: 'top 80%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    }
+                );
+            });
+
+            // Animate project cards
+            gsap.utils.toArray('.project-card').forEach((card, index) => {
+                gsap.fromTo(card,
+                    { opacity: 0, y: 30, scale: 0.95 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        scale: 1,
+                        duration: 0.8,
+                        ease: 'power3.out',
+                        delay: index * 0.15,
+                        scrollTrigger: {
+                            trigger: card.parentElement,
+                            start: 'top 80%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    }
+                );
+            });
+
+            // Animate contact links and Zalo QR
+            gsap.utils.toArray('.contact-link, .zalo-qr').forEach((element, index) => {
+                gsap.fromTo(element,
+                    { opacity: 0, x: -20 },
+                    {
+                        opacity: 1,
+                        x: 0,
+                        duration: 0.8,
+                        ease: 'power2.out',
+                        delay: index * 0.1,
+                        scrollTrigger: {
+                            trigger: element.parentElement,
+                            start: 'top 80%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    }
+                );
+            });
+
+            // Animate footer
+            gsap.fromTo('footer',
+                { opacity: 0, y: 20 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: 'footer',
+                        start: 'top 80%',
+                        toggleActions: 'play none none reverse'
+                    }
+                }
+            );
+        }
+
+        // Snowflake effect
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let snowing = true;
+        let snowflakes = [];
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            snowflakes = [];
+            for (let i = 0; i < 100; i++) {
+                snowflakes.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 3 + 1,
+                    speed: Math.random() * 2 + 1,
+                    opacity: Math.random() * 0.5 + 0.3
+                });
+            }
+        }
+
+        function drawSnow() {
+            if (!snowing) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                return;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            snowflakes.forEach(flake => {
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fill();
+                flake.y += flake.speed;
+                if (flake.y > canvas.height) {
+                    flake.y = 0;
+                    flake.x = Math.random() * canvas.width;
+                }
+            });
+            requestAnimationFrame(drawSnow);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        drawSnow();
+
+        // Toggle snow effect
+        const snowToggle = document.getElementById('snow-toggle');
+        snowToggle.addEventListener('click', () => {
+            snowing = !snowing;
+            const icon = snowToggle.querySelector('i');
+            icon.classList.toggle('fa-solid');
+            icon.classList.toggle('fa-regular');
+            if (snowing) {
+                drawSnow();
+            } else {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        });
+
+        // Scroll-based parallax effect
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.scrollY;
+            const parallax = document.getElementById('particles-js');
+            parallax.style.transform = `translateY(${scrollPosition * 0.2}px)`;
+        });
+    </script>
+</body>
+</html>
